@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZERESYS PROTOCOL 2.0 // AUTONOMOUS ENGINE</title>
+    <link rel="icon" type="image/gif" href="/favicon.gif">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <video autoplay muted loop playsinline class="bg-video">
+        <source src="/zeresys.mp4" type="video/mp4">
+    </video>
+
+    <div class="grid-bg"></div>
+    <div class="scan-line"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <pre class="ascii-logo">
+╔════════════════════════════════════════════════════════════════════════════╗
+║ ███████╗███████╗██████╗ ███████╗███████╗██╗   ██╗███████╗  ██╗   ██╗██████╗  ║
+║ ╚══███╔╝██╔════╝██╔══██╗██╔════╝██╔════╝╚██╗ ██╔╝██╔════╝  ██║   ██║╚════██╗ ║
+║   ███╔╝ █████╗  ██████╔╝█████╗  ███████╗ ╚████╔╝ ███████╗  ╚██╗ ██╔╝ █████╔╝ ║
+║  ███╔╝  ██╔══╝  ██╔══██╗██╔══╝  ╚════██║  ╚██╔╝  ╚════██║   ╚████╔╝ ██╔═══╝  ║
+║ ███████╗███████╗██║  ██║███████╗███████║   ██║   ███████║    ╚██╔╝  ███████╗ ║
+║ ╚══════╝╚══════╝╚═╝  ╚═╝╚══════╝╚══════╝   ╚═╝   ╚══════╝ ══  ╚═╝   ╚══════╝ ║
+╚════════════════════════════════════════════════════════════════════════════╝</pre>
+            <div class="header-subtitle">ZEREBRO SISTER SYSTEM // AUTONOMOUS PROTOCOL v2.0</div>
+            <div class="header-row">
+                <span class="tag status-tag" id="bonding-status">PRE_BONDING</span>
+            </div>
+        </header>
+
+        <!-- Contract -->
+        <div class="contract-bar">
+            <span class="contract-prefix">&gt; CONTRACT_ADDRESS:</span>
+            <input type="text" id="token-mint" readonly class="contract-input" value="Loading...">
+            <button class="copy-btn" id="copy-mint">[COPY]</button>
+        </div>
+
+        <!-- Neural Broadcast -->
+        <div class="neural-broadcast" id="ai-thought-container">
+            <span class="broadcast-icon">◉</span>
+            <span class="broadcast-label">NEURAL_BROADCAST:</span>
+            <span class="broadcast-message" id="ai-thought">"awaiting neural signal..."</span>
+            <button class="audio-toggle muted" id="audio-toggle" onclick="toggleAudioBtn()" title="Click to enable voice">🔇</button>
+        </div>
+
+        <!-- Main Layout -->
+        <div class="main-layout">
+            <!-- Left: Stats -->
+            <div class="panel">
+                <div class="panel-header">&gt; PROTOCOL_METRICS</div>
+                <div class="metrics-list">
+                    <div class="metric">
+                        <span class="metric-label">SOL_BALANCE</span>
+                        <span class="metric-value" id="sol-balance">0.0000</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">TOKEN_BALANCE</span>
+                        <span class="metric-value" id="token-balance">0.00</span>
+                    </div>
+                    <div class="metric burn">
+                        <span class="metric-label">TOTAL_BURNED</span>
+                        <span class="metric-value" id="total-burned">0.00</span>
+                    </div>
+                    <div class="metric reward">
+                        <span class="metric-label">TOTAL_REWARDED</span>
+                        <span class="metric-value" id="total-rewarded">0.0000</span>
+                    </div>
+                    <div class="metric lp hidden" id="metric-lp-burned">
+                        <span class="metric-label">LP_BURNED</span>
+                        <span class="metric-value" id="lp-burned">0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center: Decision Core -->
+            <div class="panel decision-panel">
+                <div class="panel-header">&gt; DECISION_CORE</div>
+
+                <div class="decision-core">
+                    <!-- Probability Matrix -->
+                    <div class="prob-matrix">
+                        <div class="prob-row" id="prob-burn-row">
+                            <span class="prob-label">BURN</span>
+                            <div class="prob-bar-container">
+                                <div class="prob-bar burn" id="prob-bar-burn" style="width: 50%"></div>
+                            </div>
+                            <span class="prob-percent" id="prob-burn">50%</span>
+                        </div>
+                        <div class="prob-row" id="prob-reward-row">
+                            <span class="prob-label">REWARD</span>
+                            <div class="prob-bar-container">
+                                <div class="prob-bar reward" id="prob-bar-reward" style="width: 50%"></div>
+                            </div>
+                            <span class="prob-percent" id="prob-reward">50%</span>
+                        </div>
+                        <div class="prob-row hidden" id="prob-lp-row">
+                            <span class="prob-label">LP_LOCK</span>
+                            <div class="prob-bar-container">
+                                <div class="prob-bar lp" id="prob-bar-lp" style="width: 0%"></div>
+                            </div>
+                            <span class="prob-percent" id="prob-lp">0%</span>
+                        </div>
+                    </div>
+
+                    <!-- Decision Output -->
+                    <div class="decision-output">
+                        <div class="output-label">LAST_EXECUTION:</div>
+                        <div class="output-display" id="decision-display">
+                            <span class="output-prefix">&gt;</span>
+                            <span class="output-value" id="last-action">AWAITING_CYCLE</span>
+                            <span class="output-cursor">_</span>
+                        </div>
+                        <div class="output-detail" id="last-action-detail"></div>
+                        <div class="output-time" id="last-action-time">--:--:--</div>
+                    </div>
+
+                    <!-- Processing Indicator -->
+                    <div class="processing hidden" id="processing">
+                        <span class="process-text">PROCESSING</span>
+                        <span class="process-dots"></span>
+                    </div>
+                </div>
+
+                <!-- Execution Path -->
+                <div class="exec-path">
+                    <span class="path-step">CLAIM_FEES</span>
+                    <span class="path-arrow">→</span>
+                    <span class="path-step">RNG_ORACLE</span>
+                    <span class="path-arrow">→</span>
+                    <span class="path-step highlight" id="exec-result">EXECUTE</span>
+                </div>
+
+                <!-- Next Cycle Countdown -->
+                <div class="cycle-countdown">
+                    <span class="countdown-label">NEXT_CYCLE:</span>
+                    <span class="countdown-value" id="countdown">--:--</span>
+                </div>
+            </div>
+
+            <!-- Right: System Status -->
+            <div class="panel">
+                <div class="panel-header">&gt; SYSTEM_STATUS</div>
+                <div class="status-list">
+                    <div class="status-row">
+                        <span class="status-indicator active"></span>
+                        <span class="status-name">BUYBACK_ENGINE</span>
+                        <span class="status-state active">ONLINE</span>
+                    </div>
+                    <div class="status-row">
+                        <span class="status-indicator active"></span>
+                        <span class="status-name">BURN_PROTOCOL</span>
+                        <span class="status-state active">ONLINE</span>
+                    </div>
+                    <div class="status-row">
+                        <span class="status-indicator active"></span>
+                        <span class="status-name">REWARD_DIST</span>
+                        <span class="status-state active">ONLINE</span>
+                    </div>
+                    <div class="status-row" id="lp-status-row">
+                        <span class="status-indicator" id="lp-indicator"></span>
+                        <span class="status-name">LP_LOCK_SYS</span>
+                        <span class="status-state" id="lp-status">STANDBY</span>
+                    </div>
+                    <div class="status-row">
+                        <span class="status-indicator info"></span>
+                        <span class="status-name">CYCLE</span>
+                        <span class="status-state info" id="cycle-interval">5 MIN</span>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="panel-header">&gt; LINKS</div>
+                <div class="links-list">
+                    <a href="#" id="twitter-link" target="_blank" class="link-row">
+                        <span class="link-label">TWITTER</span>
+                        <span class="link-value" id="twitter-handle">@zerebro</span>
+                    </a>
+                    <a href="#" id="wallet-link" target="_blank" class="link-row">
+                        <span class="link-label">WALLET</span>
+                        <span class="link-value" id="wallet">Loading...</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Section -->
+        <div class="panel about-panel">
+            <div class="panel-header">&gt; ABOUT_ZERESYS</div>
+            <div class="about-grid">
+                <div class="about-block about-left">
+                    <p><span class="hl">ZEREBRO</span> is an innovative AI-powered cryptocurrency designed to bridge advanced neural network technology with blockchain capabilities.</p>
+
+                    <p><span class="hl">ZERESYS PROTOCOL v2.0</span> is an autonomous on-chain implementation - a self-sustaining deflationary mechanism that combines AI-inspired decision making with transparent blockchain operations.</p>
+
+                    <p class="about-highlight">No human intervention required. Fully transparent. Completely on-chain.</p>
+                </div>
+                <div class="about-block about-right">
+                    <div class="mech-title">// AUTONOMOUS MECHANICS //</div>
+
+                    <div class="mech-item"><span class="arrow">→</span> Every <span id="mech-cycle-interval">5</span> minutes, creator fees are automatically claimed</div>
+
+                    <div class="mech-item"><span class="arrow">→</span> <span class="hl-burn">BURN</span>: Buyback tokens from the market + execute burn instruction</div>
+
+                    <div class="mech-item"><span class="arrow">→</span> <span class="hl-reward">REWARD</span>: Distribute SOL rewards to random token holders</div>
+
+                    <div class="mech-item" id="mech-lp-detail"><span class="arrow">→</span> <span class="hl-lp">LP_LOCK</span>: Buyback + add liquidity + burn LP tokens forever <span class="post-bond-only">[POST-BONDING]</span></div>
+
+                    <div class="mech-item"><span class="arrow">→</span> RNG oracle determines action each cycle - all operations verifiable on-chain</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transaction Log -->
+        <div class="panel">
+            <div class="panel-header">
+                &gt; TRANSACTION_LOG
+                <span class="tx-count" id="tx-count">0</span>
+            </div>
+            <div class="table-wrap">
+                <table class="tx-table">
+                    <thead>
+                        <tr>
+                            <th>TIME</th>
+                            <th>TYPE</th>
+                            <th>AMOUNT</th>
+                            <th>RECIPIENT</th>
+                            <th>STATUS</th>
+                            <th>SIG</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactions">
+                        <tr>
+                            <td colspan="6" class="empty-row">NO TRANSACTIONS YET...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <span>ZERESYS_PROTOCOL</span>
+            <span class="footer-sep">//</span>
+            <span>SOLANA</span>
+            <span class="footer-sep">//</span>
+            <span id="current-time">--/--/---- --:--:--</span>
+        </footer>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
